@@ -1,0 +1,10 @@
+<div class="projects">
+{% assign projects = site.projects | sort: 'order' %}
+{% for project in projects %}
+{% if include.selected and project.selected != true %}{% continue %}{% endif %}
+<a class="project" href="{{ project.url | relative_url }}">
+{% if project.thumbnail %}<img src="{{ project.thumbnail | relative_url | escape }}" alt="">{% endif %}
+<div><strong>{{ project.title | escape }}</strong><span>{{ project.summary | escape }}</span></div>
+</a>
+{% endfor %}
+</div>

@@ -1,0 +1,8 @@
+source "https://rubygems.org"
+gem "jekyll", "~> 3.10.0"
+gem "webrick"
+gem "csv"
+gem "base64"
+gem "bigdecimal"
+gem "logger"
+gem "kramdown-parser-gfm"

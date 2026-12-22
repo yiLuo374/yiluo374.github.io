@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#def1f2"/>
+<text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="49" fill="#15354c">YL</text>
+<path fill="#69b3bd" d="M0 83Q30 73 60 87T120 83V120H0"/>
+<path fill="#227688" d="M0 89Q30 107 60 93T120 91V120H0"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="630 237 905 505" width="905" height="505">
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#D7F7F9"/><stop offset=".55" stop-color="#8DD8E5"/><stop offset="1" stop-color="#49B1CC"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E4CB9F"/><stop offset="1" stop-color="#F2E4CA"/></linearGradient>
+<clipPath id="section"><rect x="630" y="237" width="905" height="505" rx="14"/></clipPath>
+<path id="bed" d="M630 414 Q688 421 759 479 C840 540 929 528 1034 583 S1217 695 1302 664 C1373 638 1385 540 1397 375 Q1402 325 1428 320 C1472 313 1503 314 1535 315"/>
+<path id="bank" d="M630 414 Q688 421 759 479 C840 540 929 528 1034 583 S1217 695 1302 664 C1373 638 1385 540 1397 375 Q1402 325 1428 320 C1472 313 1503 314 1535 315 V790 H630Z"/>
+</defs>
+<g clip-path="url(#section)">
+<rect x="630" y="237" width="905" height="505" fill="#F5F9FA"/>
+<use href="#bank" fill="url(#soil)"/>
+<g stroke="#B28E5C" fill="none" opacity=".43" stroke-width="2.3">
+<use href="#bed" transform="translate(0,41)"/><use href="#bed" transform="translate(0,69)"/>
+<path d="M625 554 Q769 554 913 627 T1142 752 M630 612 Q815 627 968 767 M630 662 Q740 677 824 747"/>
+</g>
+<path d="M630 414 Q668 418 704 441 L712 454 Q658 428 630 430Z M1403 344 Q1410 321 1428 320 Q1482 312 1535 315 V331 Q1463 325 1403 344" fill="#85AB84"/>
+<path d="M759 479 C840 540 929 528 1034 583 S1217 695 1302 664 C1373 638 1385 540 1397 375Z" fill="url(#water)"/>
+<use href="#bed" stroke="#927755" fill="none" stroke-width="3.5"/>
+<path d="M759 479 L1397 375" stroke="#067A99" stroke-width="6"/>
+</g>
+</svg>

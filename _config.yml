@@ -1,0 +1,15 @@
+title: Yi Luo
+department: Civil and Environmental Engineering
+university: University of Illinois Urbana-Champaign
+url: https://yiluo374.github.io
+baseurl: ""
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude: [README.md, vendor, Gemfile, Gemfile.lock]

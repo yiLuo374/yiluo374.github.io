@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title }}</title>
+<script>
+try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}
+</script>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<aside>
+<a class="identity" href="{{ '/' | relative_url }}"><img src="{{ site.data.profile.avatar | default: '/assets/avatar.svg' | relative_url | escape }}" alt="">{{ site.title }}</a>
+<div class="affiliation">{{ site.department }}<br>{{ site.university }}</div>
+<nav aria-label="Main">
+{% assign items = 'CV,Projects,Publications,Cat' | split: ',' %}
+{% for item in items %}
+{% assign path = item | downcase | prepend: '/' | append: '/' %}
+<a href="{{ path | relative_url }}" {% if page.url == path %}aria-current="page"{% elsif page.url contains path %}aria-current="location"{% endif %}>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{% case item %}{% when 'CV' %}M5 2h10l4 4v16H5z M14 2v6h5M9 12h6M9 16h5{% when 'Projects' %}M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v10H2zM2 10h20{% when 'Cat' %}M3 12V3l5 3q4-1 8 0l5-3v9c2 12-20 12-18 0ZM8 12v1m8-1v1m-5 2 1 1 1-1{% else %}M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14{% endcase %}"/></svg>{{ item }}</a>
+{% endfor %}
+</nav>
+<div class="sidebar-tools">
+{% if site.data.profile.email %}
+<a class="email" href="mailto:{{ site.data.profile.email | escape }}" aria-label="Email {{ site.title }}" title="{{ site.data.profile.email | escape }}">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span>
+</a>
+{% endif %}
+<button type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Dark mode</span></button>
+</div>
+</aside>
+<main>
+{% if page.collection == 'projects' %}<a href="{{ '/projects/' | relative_url }}">← All projects</a>{% endif %}
+<h1>{{ page.title | escape }}</h1>
+{% if page.cover %}<img class="cover" alt="{{ page.cover_alt | escape }}" src="{{ page.cover | relative_url | escape }}">{% endif %}
+{% if page.collection == 'projects' %}
+{% comment %}Project URLs are one directory deeper than the Markdown files.{% endcomment %}
+{% assign asset_src = '/assets/' | relative_url | prepend: 'src="' %}
+<article>{{ content | replace: 'src="../assets/', asset_src }}</article>
+{% else %}
+{{ content }}
+{% endif %}
+</main>
+<script>
+const root = document.documentElement, button = document.querySelector('button');
+const system = matchMedia('(prefers-color-scheme: dark)');
+function update() {
+  const dark = (root.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark';
+  root.dataset.mode = dark ? 'dark' : 'light';
+  button.setAttribute('aria-pressed', dark);
+}
+button.onclick = () => {
+  root.dataset.theme = root.dataset.mode === 'dark' ? 'light' : 'dark';
+  update();
+  try { localStorage.theme = root.dataset.theme } catch {}
+};
+system.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>

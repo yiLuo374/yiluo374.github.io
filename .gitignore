@@ -1,0 +1,29 @@
+# Jekyll output and local Ruby dependencies
+/_site/
+/.bundle/
+/vendor/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local workspace settings and temporary files
+.obsidian/
+.vscode/
+.idea/
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log
+.env
+.env.*
+!.env.example
+
+# Local copies of posters linked as PDFs and unused project artwork
+/assets/AGU22.png
+/assets/AGU24.png
+/assets/flow.svg
+/assets/network.svg
+/assets/cat/.gitkeep

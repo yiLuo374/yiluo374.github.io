@@ -1,0 +1,18 @@
+<div class="cat-gallery">
+{% assign files = site.static_files | sort: 'path' %}
+{% assign formats = '.jpg,.jpeg,.png,.webp,.gif' | split: ',' %}
+{% assign has_photos = false %}
+{% for file in files %}
+  {% assign extension = file.extname | downcase %}
+  {% if file.path contains '/assets/cat/' and formats contains extension %}
+    {% assign has_photos = true %}
+    {% assign caption = page.captions[file.name] %}
+    {% assign photo = file.path | relative_url | escape %}
+    <figure>
+      <a href="{{ photo }}" target="_blank" rel="noopener"><img src="{{ photo }}" alt="{{ caption | default: 'My cat' | escape }}" loading="lazy"></a>
+      {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+{% endfor %}
+{% unless has_photos %}<p>Photos of my cat coming soon.</p>{% endunless %}
+</div>
